@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "zanpros_enhanced_core",
+  "version": "${version}",
+  "name": "ZanPro's Enhanced Core",
+  "description": "ZanPro's quality-of-life bundle: craftable survival debug stick, moveable spawners, vertical stairs and slabs, stone-speed deepslate mining, nametagged hostiles that survive Peaceful, and no more anvil 'Too Expensive'.",
+  "authors": [
+    "ZanPro"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.zanpro.enhancedcore.ZanProsEnhancedCore"
+    ],
+    "client": [
+      "com.zanpro.enhancedcore.ZanProsEnhancedCoreClient"
+    ]
+  },
+  "mixins": [
+    "zanpros_enhanced_core.mixins.json"
+  ],
+  "provides": [
+    "survivaldebugstick",
+    "instaminedeepslate",
+    "moveablespawners",
+    "removenametaggedpeacefuldespawn",
+    "verticalstairsandslabs",
+    "removetooexpensive"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "fabric-api": "*",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  },
+  "breaks": {
+    "mr_disable_tooexpensive": "*"
+  }
+}

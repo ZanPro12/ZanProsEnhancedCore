@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.zanpro.enhancedcore.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "instaminedeepslate.DeepslateHardnessMixin",
+    "moveablespawners.SpawnerExperienceMixin",
+    "peaceful.NamedHostileDespawnMixin",
+    "peaceful.PeacefulEntityTypeBypassMixin",
+    "peaceful.PeacefulServerLevelEntityGateMixin",
+    "removetooexpensive.AnvilMenuMixin",
+    "verticalstairs.StairBlockMixin"
+  ],
+  "client": [
+    "removetooexpensive.AnvilScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
