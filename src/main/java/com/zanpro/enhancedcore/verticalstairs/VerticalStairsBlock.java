@@ -55,6 +55,7 @@ public class VerticalStairsBlock extends Block implements SimpleWaterloggedBlock
         );
     }
 
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction clickedFace = context.getClickedFace();
         BlockPos pos = context.getClickedPos();
@@ -135,10 +136,12 @@ public class VerticalStairsBlock extends Block implements SimpleWaterloggedBlock
         return dot >= 0.0 ? VerticalStairSide.RIGHT : VerticalStairSide.LEFT;
     }
 
+    @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapeFor((Direction)state.getValue(FACING), (VerticalStairSide)state.getValue(SIDE), (StairsShape)state.getValue(SHAPE));
     }
 
+    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapeFor((Direction)state.getValue(FACING), (VerticalStairSide)state.getValue(SIDE), (StairsShape)state.getValue(SHAPE));
     }
@@ -180,6 +183,7 @@ public class VerticalStairsBlock extends Block implements SimpleWaterloggedBlock
         };
     }
 
+    @Override
     public BlockState updateShape(
         BlockState state,
         LevelReader level,
@@ -197,14 +201,17 @@ public class VerticalStairsBlock extends Block implements SimpleWaterloggedBlock
         return (BlockState)state.setValue(SHAPE, getStairShape(state, level, pos));
     }
 
+    @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
+    @Override
     protected boolean useShapeForLightOcclusion(BlockState state) {
         return true;
     }
 
+    @Override
     protected boolean isPathfindable(BlockState state, PathComputationType type) {
         return false;
     }
@@ -250,10 +257,12 @@ public class VerticalStairsBlock extends Block implements SimpleWaterloggedBlock
         return first.getValue(SIDE) == second.getValue(SIDE);
     }
 
+    @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return (BlockState)state.setValue(FACING, rotation.rotate((Direction)state.getValue(FACING)));
     }
 
+    @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         Direction facing = (Direction)state.getValue(FACING);
         Rotation rotation = mirror.getRotation(facing);
@@ -275,6 +284,7 @@ public class VerticalStairsBlock extends Block implements SimpleWaterloggedBlock
         return mirrored;
     }
 
+    @Override
     protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
         builder.add(new Property[]{FACING, SIDE, SHAPE, WATERLOGGED, CORNERS});
     }

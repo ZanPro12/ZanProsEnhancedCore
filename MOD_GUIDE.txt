@@ -7,7 +7,8 @@ in game, how the code does it, where the files are, and what tends to break
 when Minecraft updates. It is written so that a person or an AI assistant with
 no earlier context can work on the project safely.
 
-Last written for: mod version 1.1.3, Minecraft Java 26.3.
+Last written for: mod version 1.2.0+26.4-pre3, Minecraft Java 26.4 (pre-release 3).
+(The 26.3 version, 1.1.3, is on the main branch.)
 
 
 -------------------------------------------------------------------------------
@@ -18,14 +19,15 @@ Author / brand ....... ZanPro (published on CurseForge)
 Mod name ............. ZanPro's Enhanced Core
 Mod ID ............... zanpros_enhanced_core
 Loader ............... Fabric (requires Fabric API)
-Minecraft ............ 26.3 (fabric.mod.json: "minecraft": "~26.3")
+Minecraft ............ 26.4-pre-3 (fabric.mod.json: "minecraft": ">=26.4- <26.5-",
+                       which accepts 26.4 pre-releases, RCs, 26.4 and 26.4.x)
 Java ................. 25 (set org.gradle.java.home in %USERPROFILE%\.gradle\gradle.properties)
-Fabric Loader ........ 0.19.5+
-Fabric API ........... 0.160.5+26.3
-Fabric Loom .......... 1.17.21 (build.gradle)
-Gradle ............... 9.6.0 (wrapper)
-Build ................ gradle clean build   (installed Gradle 9.5+)
-                       or .\gradlew.bat clean build   (wrapper)
+Fabric Loader ........ 0.20.1 (fabric.mod.json: >=0.20.0)
+Fabric API ........... 0.168.1+26.4
+Fabric Loom .......... 1.19.7 (build.gradle)
+Gradle ............... 9.9.2 (wrapper)
+Build ................ .\gradlew.bat clean build   (wrapper, recommended)
+                       or gradle clean build   (installed Gradle 9.9+)
 Output jar ........... build/libs/ZanProsEnhancedCore-<version>.jar
 Sides ................ Must be installed on BOTH client and server.
 
@@ -63,6 +65,41 @@ the mod ID of an unrelated third-party data-pack mod that did the same job as
 Module F. It caused a data pack load error in 26.3, so Fabric is told to refuse
 to start (and name it) if that jar is installed alongside this one.
 
+
+-------------------------------------------------------------------------------
+ 26.4 PORT NOTES (1.2.0+26.4-pre3)
+-------------------------------------------------------------------------------
+
+What changed in Minecraft 26.4 that affected this mod, and what was done:
+
+  - SpawnerBlock#spawnAfterBreak gained an Entity parameter (the breaker).
+    SpawnerExperienceMixin's target descriptor and handler were updated.
+    This compiled fine and only failed at startup, which is exactly why the
+    mixins use "defaultRequire": 1.
+  - FlowingFluid#getSource(boolean) became getSource(). Vertical slab/stair
+    getFluidState now calls Fluids.WATER.getSource(), like vanilla 26.4.
+  - LiquidBlockContainer/SimpleWaterloggedBlock#canPlaceLiquid now takes a
+    FluidState instead of a Fluid. VerticalSlabBlock/VerticalStairsBlock were
+    updated to match (same logic as vanilla SlabBlock/StairBlock in 26.4).
+  - AnvilMenu#createResult: re-checked against 26.4 bytecode. The three int
+    40 constants keep the same order and meaning; ordinal 2 is still right.
+    AnvilScreen#extractLabels lost its two int parameters (see section F).
+  - FluidTags.WATER is deprecated in 26.4 but vanilla 26.4 still uses it in
+    SlabBlock#isPathfindable, so VerticalSlabBlock keeps using it.
+  - Data/asset formats: vanilla blockstates, block models, item model
+    definitions, recipes and loot tables did not change format between 26.3
+    and 26.4-pre-3. A 26.4-pre-3 dedicated server loads all of this mod's
+    data with no errors. (Resource pack format 97 -> 104, data pack format
+    121 -> 128; mod jars don't need a pack.mcmeta.)
+  - Source note: the source was recovered by decompiling the 1.1.3 jar, so
+    @Override annotations were missing. They were re-added (checked with a
+    tool against 26.3 and 26.4), so a future signature change becomes a
+    compile error instead of a silently dead override.
+
+Not done yet (new content, not part of the port): 26.4 adds five new
+stair/slab sets - calcite, polished calcite, polished calcite brick, packed
+ice brick and snow brick. They have no vertical versions yet. See "To add a
+new material" in section A.
 
 -------------------------------------------------------------------------------
  1. PROJECT LAYOUT
@@ -311,8 +348,9 @@ Code (moveablespawners/):
                     ("%s Spawner").
   mixin/moveablespawners/SpawnerExperienceMixin
                     HEAD of SpawnerBlock#spawnAfterBreak(BlockState,
-                    ServerLevel, BlockPos, ItemStack, boolean). Cancels it (no
-                    XP) when the tool has Silk Touch.
+                    ServerLevel, BlockPos, ItemStack, boolean, Entity). Cancels
+                    it (no XP) when the tool has Silk Touch. (26.4 added the
+                    Entity parameter: the entity that broke the block.)
 
 Resources:
   assets/moveablespawners/items/<mob>_spawner.json (131 files). All use the
@@ -470,7 +508,8 @@ Code:
   mixin/removetooexpensive/AnvilMenuMixin   (both sides)
   mixin/removetooexpensive/AnvilScreenMixin (client only, "client" list)
 
-How vanilla works (AnvilMenu#createResult(), Minecraft 26.3):
+How vanilla works (AnvilMenu#createResult(), Minecraft 26.3; re-checked
+unchanged in 26.4-pre-3):
   It stores the level cost in the menu's "cost" DataSlot, and contains the
   int constant 40 exactly three times, in this order:
     ordinal 0: if (left.getCount() > 1) i = 40;
@@ -480,9 +519,11 @@ How vanilla works (AnvilMenu#createResult(), Minecraft 26.3):
     ordinal 2: if (cost >= 40 && !creative) result = EMPTY;
                The actual "Too Expensive!" limit.
   The client's AnvilScreen#extractLabels has its own "cost >= 40 && !creative"
-  check that draws the red "Too Expensive!" label. In 26.x this method is
+  check that draws the red "Too Expensive!" label. In 26.4 this method is
+  extractLabels(GuiGraphicsExtractor); in 26.0-26.3 it was
   extractLabels(GuiGraphicsExtractor, int, int); before 26.x it was
-  renderLabels(GuiGraphics, int, int).
+  renderLabels(GuiGraphics, int, int). The mixin targets it by name only, so
+  the parameter change does not matter. It still has exactly one 40.
 
 What the mixins change:
   AnvilMenuMixin
@@ -512,14 +553,15 @@ Update risk: MEDIUM. Things to re-check on each Minecraft update:
 -------------------------------------------------------------------------------
 
 1. Versions
-   Gradle              Fabric Loom 1.17.21 needs Gradle 9.5+. With an older
+   Gradle              Fabric Loom 1.19.7 needs a recent Gradle. With an older
                        installed Gradle, "gradle build" fails with "No matching
                        variant of net.fabricmc:fabric-loom". Use .\gradlew.bat
-                       (wrapper, Gradle 9.6.0) or update the installed Gradle.
+                       (wrapper, Gradle 9.9.2) or update the installed Gradle.
    gradle.properties   minecraft_version, loader_version, fabric_version
                        (get current values from fabricmc.net/develop)
    build.gradle        Fabric Loom plugin version
-   fabric.mod.json     "minecraft": "~<new version>", "fabricloader": ">=..."
+   fabric.mod.json     "minecraft": ">=X.Y- <X.(Y+1)-" (the trailing "-"
+                       includes pre-releases/RCs), "fabricloader": ">=..."
    gradle.properties   bump mod_version
 
 2. Read the technical changelog (minecraft.net release article "Technical
@@ -539,7 +581,7 @@ Update risk: MEDIUM. Things to re-check on each Minecraft update:
           returns float, @HEAD
    moveablespawners.SpawnerExperienceMixin
        -> SpawnerBlock#spawnAfterBreak(BlockState, ServerLevel, BlockPos,
-          ItemStack, boolean), @HEAD
+          ItemStack, boolean, Entity), @HEAD
    peaceful.NamedHostileDespawnMixin
        -> Mob#checkDespawn() and Mob#tick(), @HEAD
    peaceful.PeacefulEntityTypeBypassMixin

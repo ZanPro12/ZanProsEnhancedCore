@@ -28,15 +28,18 @@ public class TypedSpawnerItem extends Item {
         return this.entityType;
     }
 
+    @Override
     public Component getName(ItemStack stack) {
         return Component.translatable("item.moveablespawners.typed_spawner", new Object[]{this.entityType.getDescription()})
             .withStyle(ChatFormatting.LIGHT_PURPLE);
     }
 
+    @Override
     public boolean shouldPrintOpWarning(ItemStack stack, Player player) {
         return false;
     }
 
+    @Override
     public InteractionResult useOn(UseOnContext context) {
         BlockPlaceContext placeContext = new BlockPlaceContext(context);
         if (!placeContext.canPlace()) {

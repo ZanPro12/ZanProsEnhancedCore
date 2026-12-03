@@ -19,6 +19,7 @@ public class SurvivalDebugStickItem extends Item {
         super(properties);
     }
 
+    @Override
     public InteractionResult useOn(UseOnContext context) {
         return InteractionResult.SUCCESS;
     }

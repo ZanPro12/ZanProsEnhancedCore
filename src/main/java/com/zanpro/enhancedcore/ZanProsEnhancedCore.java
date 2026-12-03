@@ -11,6 +11,7 @@ public class ZanProsEnhancedCore implements ModInitializer {
     public static final String MOD_ID = "zanpros_enhanced_core";
     public static final Logger LOGGER = LoggerFactory.getLogger("ZanPro's Enhanced Core");
 
+    @Override
     public void onInitialize() {
         SurvivalDebugStickMod.initialize();
         MoveableSpawners.initialize();

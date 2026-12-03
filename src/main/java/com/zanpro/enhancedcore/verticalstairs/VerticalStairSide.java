@@ -12,6 +12,7 @@ public enum VerticalStairSide implements StringRepresentable {
         this.name = name;
     }
 
+    @Override
     public String getSerializedName() {
         return this.name;
     }

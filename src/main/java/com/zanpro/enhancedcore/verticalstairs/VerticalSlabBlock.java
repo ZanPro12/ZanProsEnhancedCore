@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -50,6 +49,7 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
         );
     }
 
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockPos pos = context.getClickedPos();
         BlockState existingState = context.getLevel().getBlockState(pos);
@@ -67,6 +67,7 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
         return context.getHorizontalDirection();
     }
 
+    @Override
     public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
         if (!(Boolean)state.getValue(DOUBLE) && context.getItemInHand().is(this.asItem())) {
             Direction existingFacing = (Direction)state.getValue(FACING);
@@ -92,10 +93,12 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
         };
     }
 
+    @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapeFor(state);
     }
 
+    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapeFor(state);
     }
@@ -113,6 +116,7 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
         }
     }
 
+    @Override
     public BlockState updateShape(
         BlockState state,
         LevelReader level,
@@ -130,34 +134,42 @@ public class VerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
         return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
     }
 
+    @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
-    public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
+    @Override
+    public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, FluidState fluid) {
         return !(Boolean)state.getValue(DOUBLE) && SimpleWaterloggedBlock.super.canPlaceLiquid(user, level, pos, state, fluid);
     }
 
+    @Override
     public boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState fluidState) {
         return !(Boolean)state.getValue(DOUBLE) && SimpleWaterloggedBlock.super.placeLiquid(level, pos, state, fluidState);
     }
 
+    @Override
     protected boolean useShapeForLightOcclusion(BlockState state) {
         return !(Boolean)state.getValue(DOUBLE);
     }
 
+    @Override
     protected boolean isPathfindable(BlockState state, PathComputationType type) {
         return type == PathComputationType.WATER && state.getFluidState().is(FluidTags.WATER);
     }
 
+    @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return (BlockState)state.setValue(FACING, rotation.rotate((Direction)state.getValue(FACING)));
     }
 
+    @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation((Direction)state.getValue(FACING)));
     }
 
+    @Override
     protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
         builder.add(new Property[]{FACING, WATERLOGGED, DOUBLE});
     }

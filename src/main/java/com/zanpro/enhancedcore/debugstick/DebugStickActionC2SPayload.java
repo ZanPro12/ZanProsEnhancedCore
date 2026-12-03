@@ -20,6 +20,7 @@ public record DebugStickActionC2SPayload(BlockPos pos, boolean updateValue, bool
         DebugStickActionC2SPayload::new
     );
 
+    @Override
     public Type<? extends CustomPacketPayload> type() {
         return ID;
     }

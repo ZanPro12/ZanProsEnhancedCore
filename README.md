@@ -1,6 +1,8 @@
 # ZanPro's Enhanced Core
 
-ZanPro's quality-of-life bundle for **Minecraft Java 26.3** (Fabric). Version **1.1.3**.
+ZanPro's quality-of-life bundle for **Minecraft Java 26.4** (Fabric). This branch is built against **26.4-pre-3**: version **1.2.0+26.4-pre3**.
+
+The 26.3 version (1.1.3) is on the `main` branch.
 
 | Feature | What it does |
 |---|---|
@@ -11,11 +13,11 @@ ZanPro's quality-of-life bundle for **Minecraft Java 26.3** (Fabric). Version **
 | Vertical Stairs and Slabs | Vertical stair and slab variants for vanilla stair and slab materials. |
 | Remove Too Expensive | Anvils never show "Too Expensive!"; the level cost caps at 50. |
 
-Install on **both client and server**. Requires Fabric Loader 0.19.5+ and Fabric API.
+Install on **both client and server**. Requires Fabric Loader 0.20.0+ and Fabric API.
 
 It replaces the standalone mods (Vertical Stairs and Slabs, Instamine Deepslate, Moveable Spawners, Craftable Survival Debug Stick, Remove Nametagged Peaceful Despawn, Remove Too Expensive). Remove those jars before installing it. Worlds made with them keep their blocks and items.
 
-See [MOD_GUIDE.txt](MOD_GUIDE.txt) for how each feature works.
+See [MOD_GUIDE.txt](MOD_GUIDE.txt) for how each feature works, and its "26.4 port notes" for what changed in this port.
 
 ## About this source
 
