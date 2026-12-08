@@ -7,7 +7,7 @@ in game, how the code does it, where the files are, and what tends to break
 when Minecraft updates. It is written so that a person or an AI assistant with
 no earlier context can work on the project safely.
 
-Last written for: mod version 1.2.0+26.4-pre3, Minecraft Java 26.4 (pre-release 3).
+Last written for: mod version 1.2.0, Minecraft Java 26.4 (pre-release 3).
 (The 26.3 version, 1.1.3, is on the main branch.)
 
 
@@ -67,7 +67,7 @@ to start (and name it) if that jar is installed alongside this one.
 
 
 -------------------------------------------------------------------------------
- 26.4 PORT NOTES (1.2.0+26.4-pre3)
+ 26.4 PORT NOTES (1.2.0)
 -------------------------------------------------------------------------------
 
 What changed in Minecraft 26.4 that affected this mod, and what was done:

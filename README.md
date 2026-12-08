@@ -1,6 +1,6 @@
 # ZanPro's Enhanced Core
 
-ZanPro's quality-of-life bundle for **Minecraft Java 26.4** (Fabric). This branch is built against **26.4-pre-3**: version **1.2.0+26.4-pre3**.
+ZanPro's quality-of-life bundle for **Minecraft Java 26.4** (Fabric). This branch is built against the **26.4** release: version **1.2.0**.
 
 The 26.3 version (1.1.3) is on the `main` branch.
 
