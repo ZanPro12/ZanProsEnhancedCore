@@ -96,10 +96,14 @@ What changed in Minecraft 26.4 that affected this mod, and what was done:
     tool against 26.3 and 26.4), so a future signature change becomes a
     compile error instead of a silently dead override.
 
-Not done yet (new content, not part of the port): 26.4 adds five new
-stair/slab sets - calcite, polished calcite, polished calcite brick, packed
-ice brick and snow brick. They have no vertical versions yet. See "To add a
-new material" in section A.
+New content in this version: 26.4 added five stair/slab sets - calcite,
+polished calcite, polished calcite brick, packed ice brick and snow brick.
+Their vertical versions were added the "To add a new material" way (section
+A), using the tuff brick files as the template: 10 blocks, 115 JSON files,
+tags (snow brick is shovel-mineable, the rest pickaxe, as in vanilla) and
+lang entries. Polished calcite uses its plain texture on every face, like
+vertical smooth stone, rather than vanilla's special slab-side texture.
+The standalone repo's block checks cover them (18,623 assertions).
 
 -------------------------------------------------------------------------------
  1. PROJECT LAYOUT
@@ -153,11 +157,11 @@ CurseForge description:
   "Adds craftable vertical slabs and stairs."
 
 What it does in game:
-  - Adds 100 vertical slabs and 97 vertical stairs, one for every vanilla slab
+  - Adds 105 vertical slabs and 102 vertical stairs, one for every vanilla slab
     and stair material. That includes wood, stone types, bricks, sandstone,
     quartz, purpur, prismarine, blackstone, deepslate, tuff, cinnabar, sulfur,
-    all cut copper/waxed variants, poplar, 16 wool colors and 16 concrete
-    colors. smooth_stone, cut_sandstone and cut_red_sandstone have slabs only,
+    calcite, packed ice brick, snow brick (the last three new in 26.4), all cut
+    copper/waxed variants, poplar, 16 wool colors and 16 concrete colors. smooth_stone, cut_sandstone and cut_red_sandstone have slabs only,
     matching vanilla.
   - Vertical slab: occupies the half of the block toward the player's
     horizontal facing. Placing a second matching slab into it makes a full
@@ -242,7 +246,7 @@ Code (verticalstairs/):
 Resources per block (all under the verticalstairsandslabs namespace):
   assets/.../blockstates/<id>.json
   assets/.../items/<id>.json          (item model definition)
-  assets/.../models/block/...         (1,380 models, including stair corners)
+  assets/.../models/block/...         (1,450 models, including stair corners)
   assets/.../lang/en_us.json
   data/.../loot_table/blocks/<id>.json (26.3 loot table format)
   data/.../recipe/<id>.json (+ _alternate for stairs)
@@ -256,7 +260,8 @@ Texture alignment (uvlock) - IMPORTANT:
   on top/bottom faces runs crosswise and side-face seams shift, so east/south/
   west-facing blocks don't line up with neighbouring blocks. Only north
   (unrotated) looked right. This was fixed in 1.1.2 by adding uvlock to all
-  3,510 rotated entries in the 197 blockstate files. Quick check:
+  3,510 rotated entries in the 197 blockstate files (3,690 in 207 files
+  since the 26.4 blocks were added). Quick check:
     any rotated entry without uvlock = bug.
 
 To add a new material (e.g. a new vanilla wood type):
@@ -268,7 +273,8 @@ To add a new material (e.g. a new vanilla wood type):
   3. Add the IDs to the right tags (slabs/stairs, wooden_*, wool_*,
      concrete_*, mineable/<tool>, needs_*_tool).
   4. Update docs/VERTICAL_BLOCK_LIST.md and the block count checks in
-     tests/BlockBehaviorChecks.java (currently 97 stairs / 100 slabs).
+     tests/BlockBehaviorChecks.java (currently 102 stairs / 105 slabs). Those
+     tests live in the standalone VerticalStairsAndSlabs repo.
 
 Update risk: HIGH. This is the biggest module. It overrides many Block methods
 (getStateForPlacement, getShape, getCollisionShape, updateShape,
